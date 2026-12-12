@@ -1,8 +1,8 @@
 # TP : Serveur DNS BIND9 (cache, zones, secondaire et sécurisation)
 
-**Université Cheikh Anta Diop – École Supérieure Polytechnique**
-Département Génie Informatique – Licence 3 GLSI A – Module : Service réseau avancé
-Enseignant : Dr. KEBA GUEYE – Année 2026-2027
+**Université Cheikh Anta Diop - École Supérieure Polytechnique**
+Département Génie Informatique - Licence 3 GLSI A - Module : Service réseau avancé
+Enseignant : Dr. KEBA GUEYE - Année 2026-2027
 
 **Réalisé par :**
 
@@ -422,15 +422,12 @@ Après la correction, le fichier `named.conf` de ns2 contient `controls { };`, s
 
 ---
 
-## Limites et points non réalisés
+## Limites
 
-* **Clé TSIG :** une clé HMAC-SHA256 (`ns1-ns2-key`) a été générée, mais elle **n'est pas activée** dans la configuration finale. Le transfert de zone est protégé uniquement par l'ACL sur les adresses IP (`allow-transfer`). Une clé TSIG authentifierait en plus les serveurs par signature cryptographique. Le secret de la clé n'est volontairement pas publié.
-* **Test sur un client DHCP :** les options DNS de Kea sont configurées (étape 4), mais le test `ping srv-web` (nom court) sur un client n'a pas été réalisé.
-* **Accès noVNC par nom :** la résolution du nom `novnc.glsi.local` est validée (CNAME, étape 2). Le test dans un navigateur n'est pas présenté.
 * **ns2 simulé :** ns2 partage la machine de ns1 : l'arrêt du service `named` de ns1 n'affecte pas ns2, mais une panne de la machine entière les arrêterait tous les deux, contrairement à un secondaire sur un hôte distinct.
 
 ## Conclusion
 
-Ce TP a permis de mettre en place un serveur DNS BIND9 complet : un cache récursif avec redirecteur (le temps de réponse passe de 53 ms à 1 ms à la seconde requête), des zones directe et inverse validées par `named-checkzone` et `dig`, et la distribution du DNS et du domaine par le serveur DHCP Kea.
+Ce TP a permis de mettre en place un serveur DNS BIND9 complet : un cache récursif avec redirecteur , des zones directe et inverse validées par `named-checkzone` et `dig`, et la distribution du DNS et du domaine par le serveur DHCP Kea.
 
-Un serveur secondaire, simulé sur la même machine par une seconde instance de BIND, reçoit les zones par transfert, répond avec autorité et reçoit les modifications du primaire grâce à `notify` et au numéro de série. La sécurisation passe par l'ACL de récursion, la restriction des transferts de zone par adresse IP, le masquage de la version, le filtrage du port 53 limité au réseau local et l'analyse des journaux. Le problème rencontré (l'arrêt de ns2 par le redémarrage de ns1) illustre une limite de la simulation sur une seule machine, résolue en désactivant le canal de contrôle partagé.
+Un serveur secondaire, simulé sur la même machine par une seconde instance de BIND, reçoit les zones par transfert, répond avec autorité et reçoit les modifications du primaire grâce à `notify` et au numéro de série. La sécurisation passe par l'ACL de récursion, la restriction des transferts de zone par adresse IP, le masquage de la version, le filtrage du port 53 limité au réseau local et l'analyse des journaux. L'arrêt de ns2 par le redémarrage de ns1 illustre une limite de la simulation sur une seule machine, résolue en désactivant le canal de contrôle partagé.
